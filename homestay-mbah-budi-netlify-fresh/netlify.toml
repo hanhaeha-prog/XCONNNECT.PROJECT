@@ -1,0 +1,57 @@
+
+[build]
+  publish = "site"
+  command = ""
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/state"
+  to = "/.netlify/functions/state"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin-login"
+  to = "/.netlify/functions/admin-login"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin-logout"
+  to = "/.netlify/functions/admin-logout"
+  status = 200
+
+[[redirects]]
+  from = "/api/pricing"
+  to = "/.netlify/functions/pricing"
+  status = 200
+
+[[redirects]]
+  from = "/api/amenities"
+  to = "/.netlify/functions/amenities"
+  status = 200
+
+[[redirects]]
+  from = "/api/gallery-add-url"
+  to = "/.netlify/functions/gallery-add-url"
+  status = 200
+
+[[redirects]]
+  from = "/api/gallery-upload"
+  to = "/.netlify/functions/gallery-upload"
+  status = 200
+
+[[redirects]]
+  from = "/api/gallery-delete"
+  to = "/.netlify/functions/gallery-delete"
+  status = 200
+
+[[redirects]]
+  from = "/api/gallery-reorder"
+  to = "/.netlify/functions/gallery-reorder"
+  status = 200
+
+[[redirects]]
+  from = "/api/img"
+  to = "/.netlify/functions/img"
+  status = 200

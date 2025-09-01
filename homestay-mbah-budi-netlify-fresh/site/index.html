@@ -1,0 +1,388 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Homestay Mbah Budi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f0e;
+      --card: #121614;
+      --muted: #9aa39f;
+      --text: #e7ecea;
+      --accent: #26ff6a;
+      --accent-2: #00d39b;
+      --ring: rgba(38,255,106,.3);
+      --border: #1d231f;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: radial-gradient(1200px 500px at 10% -10%, rgba(38,255,106,.08), transparent), linear-gradient(#0b0f0e,#0b0f0e); color: var(--text); }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap: 12px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.4px; }
+    .brand .dot { width:10px; height:10px; border-radius:50%; background: var(--accent); box-shadow: 0 0 20px var(--accent); }
+    .nav { display:flex; gap:10px; flex-wrap:wrap; }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding: 10px 14px; border:1px solid var(--border); border-radius: 12px; background:#0f1311;
+      color: var(--text); cursor:pointer; transition:.2s transform, .2s opacity, .2s border-color, .2s background;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); box-shadow: 0 0 0 4px var(--ring) inset; }
+    .btn.ghost { background: transparent; }
+    .hero { display:grid; grid-template-columns: 1.1fr 1fr; gap:24px; align-items:center; padding: 30px 0 10px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    h1 { font-size: clamp(28px, 4.5vw, 44px); margin:0 0 6px; }
+    p.lead { color: var(--muted); margin: 0 0 14px; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:14px; }
+    .thumb { width:100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; border:1px solid var(--border); }
+    .section { margin: 24px 0; }
+    footer { opacity:.8; font-size: 12px; padding: 20px 0; }
+    .lang { font-size:12px; opacity:.8; }
+    .modal-backdrop { position:fixed; inset:0; display:none; }
+    .modal-backdrop.show { display:block; }
+    .modal-backdrop::before { content:""; position:absolute; inset:0; backdrop-filter: blur(6px); background: rgba(0,0,0,.45); }
+    .modal { position:fixed; left:50%; top:50%; transform: translate(-50%,-50%); background: var(--card); border:1px solid var(--border); border-radius: 16px; padding: 18px; width: min(92vw, 420px); display:none; }
+    .modal.show { display:block; }
+    .row { display:flex; gap:10px; }
+    input, select { width:100%; padding:10px 12px; border-radius: 10px; background:#0f1311; border:1px solid var(--border); color: var(--text); }
+    label { font-size:12px; opacity:.8; }
+    .chip { padding:8px 10px; border-radius: 999px; border:1px dashed var(--border); font-size:12px; opacity:.9 }
+    .admin-fab { position: fixed; left: 16px; bottom: 16px; width:42px; height:42px; border-radius: 12px; background:#101412; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow: 0 6px 30px rgba(0,0,0,.3); }
+    .admin-fab:hover { border-color: var(--accent); box-shadow: 0 0 0 4px var(--ring) inset; }
+    .hidden { display:none !important; }
+    .pill { padding: 6px 10px; border:1px solid var(--border); border-radius:999px; font-size:12px; }
+    .switch { display:inline-flex; align-items:center; gap:8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand"><span class="dot"></span> <span>Homestay Mbah Budi</span></div>
+      <nav class="nav">
+        <button class="btn ghost" id="btnTypes">Pilih Tipe Hunian</button>
+        <button class="btn ghost" id="btnGallery">Lihat Galeri</button>
+        <a class="btn ghost" id="btnLocation" href="https://maps.google.com/?q=-7.843442724722849,110.53824707133808" target="_blank" rel="noopener">Lokasi</a>
+        <button class="btn" id="btnBook">Pesan</button>
+        <span class="lang" id="langToggle">ID ▾</span>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="card">
+        <h1 id="headline">Homestay Mbah Budi</h1>
+        <p class="lead" id="subtext">Dua pilihan: Pendopo untuk kumpul, Rumah Joglo untuk keluarga. Dekat alam, rapi, tenang.</p>
+        <div class="row">
+          <button class="btn" id="ctaTypes">Pilih tipe</button>
+          <button class="btn ghost" id="ctaGallery">Lihat galeri</button>
+        </div>
+        <div class="section">
+          <div class="grid" id="amenitiesPeek"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="grid" id="heroImages"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid" id="typesGrid"></div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Homestay Mbah Budi • Patuk, Gunungkidul
+    </footer>
+  </div>
+
+  <div class="admin-fab" id="adminFab" title="Admin">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2l7 4v6c0 5-3 9-7 10-4-1-7-5-7-10V6l7-4z" stroke="white" stroke-width="1.5" />
+    </svg>
+  </div>
+
+  <div class="modal-backdrop" id="loginBackdrop"></div>
+  <div class="modal" id="loginModal">
+    <h3 style="margin:0 0 10px">Login Admin</h3>
+    <div class="section">
+      <label>Username</label>
+      <input id="adminUser" placeholder="chiro" />
+      <label>Password</label>
+      <input id="adminPass" placeholder="chiro123" type="password" />
+    </div>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn ghost" id="loginCancel">Batal</button>
+      <button class="btn" id="loginSubmit">Masuk</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="adminBackdrop"></div>
+  <div class="modal" id="adminModal">
+    <h3 style="margin:0 0 10px">Panel Admin</h3>
+    <div class="section">
+      <div class="chip">Kelola Harga</div>
+      <div class="row">
+        <div><label>Pendopo base</label><input id="pBase" type="number"></div>
+        <div><label>Pendopo extra</label><input id="pExtra" type="number"></div>
+      </div>
+      <div class="row">
+        <div><label>Joglo base</label><input id="jBase" type="number"></div>
+        <div><label>Joglo extra</label><input id="jExtra" type="number"></div>
+      </div>
+      <div class="row">
+        <div><label>Weekend %</label><input id="weekendPct" type="number" step="0.01"></div>
+        <div><label>Longstay nights</label><input id="lsN" type="number"></div>
+      </div>
+      <div class="row" style="justify-content:flex-end; margin-top:8px">
+        <button class="btn" id="savePrice">Simpan Harga</button>
+      </div>
+    </div>
+    <div class="section">
+      <div class="chip">Fasilitas</div>
+      <div class="grid" id="amenAdmin"></div>
+      <div class="row" style="justify-content:flex-end; margin-top:8px">
+        <button class="btn" id="saveAmen">Simpan Fasilitas</button>
+      </div>
+    </div>
+    <div class="section">
+      <div class="chip">Galeri</div>
+      <div class="row">
+        <select id="scopeSel">
+          <option value="umum">Umum</option>
+          <option value="pendopo">Pendopo</option>
+          <option value="joglo">Joglo</option>
+        </select>
+        <input id="urlInput" placeholder="Tempel URL gambar">
+        <button class="btn" id="addUrl">Tambah URL</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <input type="file" id="fileInput" accept="image/*">
+        <button class="btn" id="uploadBtn">Upload</button>
+      </div>
+      <div class="grid" id="galAdmin" style="margin-top:10px"></div>
+    </div>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn ghost" id="adminClose">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+  const API = {
+    state: "/api/state",
+    login: "/api/admin-login",
+    logout: "/api/admin-logout",
+    pricing: "/api/pricing",
+    amenities: "/api/amenities",
+    addUrl: "/api/gallery-add-url",
+    upload: "/api/gallery-upload",
+    del: "/api/gallery-delete",
+    reorder: "/api/gallery-reorder"
+  };
+
+  let PRICING = null, AMEN = null, GAL = { umum:[], pendopo:[], joglo:[] };
+  const qs = (s)=>document.querySelector(s);
+  const el = {
+    typesGrid: qs("#typesGrid"),
+    heroImages: qs("#heroImages"),
+    amenitiesPeek: qs("#amenitiesPeek"),
+    btnTypes: qs("#btnTypes"),
+    btnGallery: qs("#btnGallery"),
+    ctaTypes: qs("#ctaTypes"),
+    ctaGallery: qs("#ctaGallery"),
+    btnBook: qs("#btnBook"),
+    adminFab: qs("#adminFab"),
+    year: qs("#year"),
+    headline: qs("#headline"),
+    subtext: qs("#subtext"),
+  };
+  el.year.textContent = new Date().getFullYear();
+
+  function cardAmen(list) {
+    return list.filter(a=>a.enabled).slice(0,6).map(a=>`
+      <div class="pill">${a.label}</div>
+    `).join("");
+  }
+
+  function renderAll(){
+    const heroes = (GAL.umum[0] ? [GAL.umum[0]] : []).concat(GAL.pendopo.slice(0,1), GAL.joglo.slice(0,1));
+    el.heroImages.innerHTML = heroes.map(g => `<img class="thumb" src="${g.url}" alt="galeri">`).join("");
+    el.amenitiesPeek.innerHTML = cardAmen(AMEN.pendopo).concat(cardAmen(AMEN.joglo));
+    el.typesGrid.innerHTML = `
+      <div class="card">
+        <h3 style="margin-top:0">Pendopo</h3>
+        <p class="lead">Ruang kumpul, angin sepoi. Termasuk ${PRICING.pendopo.included} orang.</p>
+        <div class="row">
+          <div class="pill">Mulai IDR ${PRICING.pendopo.base.toLocaleString()}</div>
+          <button class="btn ghost" onclick="openGallery('pendopo')">Lihat foto</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Rumah Joglo</h3>
+        <p class="lead">Untuk keluarga. Termasuk ${PRICING.joglo.included} orang.</p>
+        <div class="row">
+          <div class="pill">Mulai IDR ${PRICING.joglo.base.toLocaleString()}</div>
+          <button class="btn ghost" onclick="openGallery('joglo')">Lihat foto</button>
+        </div>
+      </div>
+    `;
+  }
+
+  async function hydrate(){
+    const res = await fetch(API.state, { credentials: "include" });
+    const data = await res.json();
+    PRICING = data.pricing;
+    AMEN = data.amenities;
+    GAL = data.gallery;
+    renderAll();
+  }
+
+  window.openGallery = (scope) => {
+    const list = scope === 'pendopo' ? GAL.pendopo : scope === 'joglo' ? GAL.joglo : GAL.umum;
+    const html = list.map(g => `<img class="thumb" src="${g.url}" alt="">`).join("");
+    const w = window.open("", "_blank");
+    w.document.write(`<title>Galeri ${scope}</title><style>body{background:#0b0f0e;color:#e7ecea;font-family:Inter;padding:10px}</style>` + html);
+  }
+
+  function toTypes(){ window.scrollTo({ top: document.body.scrollHeight / 3, behavior: "smooth" }); }
+  qs("#btnTypes").onclick = toTypes; qs("#ctaTypes").onclick = toTypes;
+  qs("#btnGallery").onclick = ()=> openGallery('umum'); qs("#ctaGallery").onclick = ()=> openGallery('umum');
+  qs("#btnBook").onclick = ()=> alert("Silakan hubungi WhatsApp: 08xx‑xxxx‑xxxx");
+
+  const langT = qs("#langToggle");
+  langT.onclick = ()=>{
+    if (langT.textContent.startsWith("ID")) {
+      langT.textContent = "EN ▾";
+      el.headline.textContent = "Mbah Budi Homestay";
+      el.subtext.textContent = "Two options: Pendopo for gatherings, Joglo house for families. Calm and tidy near nature.";
+      qs("#btnTypes").textContent = "Choose Stay Type";
+      qs("#btnGallery").textContent = "See Gallery";
+      qs("#btnBook").textContent = "Book";
+      qs("#ctaTypes").textContent = "Choose type";
+      qs("#ctaGallery").textContent = "See gallery";
+    } else {
+      langT.textContent = "ID ▾";
+      el.headline.textContent = "Homestay Mbah Budi";
+      el.subtext.textContent = "Dua pilihan: Pendopo untuk kumpul, Rumah Joglo untuk keluarga. Dekat alam, rapi, tenang.";
+      qs("#btnTypes").textContent = "Pilih Tipe Hunian";
+      qs("#btnGallery").textContent = "Lihat Galeri";
+      qs("#btnBook").textContent = "Pesan";
+      qs("#ctaTypes").textContent = "Pilih tipe";
+      qs("#ctaGallery").textContent = "Lihat galeri";
+    }
+  };
+
+  const loginBackdrop = qs("#loginBackdrop"), loginModal = qs("#loginModal");
+  const adminBackdrop = qs("#adminBackdrop"), adminModal = qs("#adminModal");
+  const show = (bd, md)=>{ bd.classList.add("show"); md.classList.add("show"); };
+  const hide = (bd, md)=>{ bd.classList.remove("show"); md.classList.remove("show"); };
+
+  qs("#adminFab").onclick = ()=> show(loginBackdrop, loginModal);
+  qs("#loginCancel").onclick = ()=> hide(loginBackdrop, loginModal);
+  qs("#loginSubmit").onclick = async ()=>{
+    const username = qs("#adminUser").value.trim();
+    const password = qs("#adminPass").value.trim();
+    const r = await fetch("/api/admin-login", {
+      method:"POST",
+      headers:{ "Content-Type":"application/json" },
+      credentials:"include",
+      body: JSON.stringify({ username, password })
+    });
+    if(!r.ok){ alert("Login gagal"); return; }
+    hide(loginBackdrop, loginModal);
+    await loadAdmin();
+    show(adminBackdrop, adminModal);
+  };
+  qs("#adminClose").onclick = ()=> hide(adminBackdrop, adminModal);
+
+  async function loadAdmin(){
+    qs("#pBase").value = PRICING.pendopo.base;
+    qs("#pExtra").value = PRICING.pendopo.extra;
+    qs("#jBase").value = PRICING.joglo.base;
+    qs("#jExtra").value = PRICING.joglo.extra;
+    qs("#weekendPct").value = PRICING.weekend;
+    qs("#lsN").value = PRICING.longstay.nights;
+    const wrap = qs("#amenAdmin");
+    const mk = (scope, list)=>`
+      <div class="card"><b>${scope}</b><div>${
+        list.map((a,i)=>`
+          <label class="switch">
+            <input type="checkbox" data-scope="${scope}" data-idx="${i}" ${a.enabled ? "checked": ""}>
+            <span>${a.label}</span>
+          </label>`).join("")
+      }</div></div>`;
+    wrap.innerHTML = mk("pendopo", AMEN.pendopo) + mk("joglo", AMEN.joglo);
+    wrap.querySelectorAll('input[type="checkbox"]').forEach(ch=>{
+      ch.addEventListener('change', (e)=>{
+        const s = e.target.dataset.scope, i = +e.target.dataset.idx;
+        AMEN[s][i].enabled = e.target.checked;
+      });
+    });
+    renderGalAdmin();
+  }
+
+  function renderGalAdmin(){
+    const scope = qs("#scopeSel").value;
+    const list = scope==='pendopo'? GAL.pendopo : scope==='joglo' ? GAL.joglo : GAL.umum;
+    const wrap = qs("#galAdmin");
+    wrap.innerHTML = list.map(g=>`
+      <div class="card">
+        <img class="thumb" src="${g.url}" alt="">
+        <div class="row" style="justify-content:space-between; margin-top:6px">
+          <span class="pill">${g.is_local ? "Local" : "URL"}</span>
+          <button class="btn ghost" data-id="${g.id}">Hapus</button>
+        </div>
+      </div>`).join("");
+    wrap.querySelectorAll("button[data-id]").forEach(b=>{
+      b.onclick = async ()=>{
+        const id = b.dataset.id;
+        await fetch("/api/gallery-delete", { method:"DELETE", headers:{ "Content-Type":"application/json" }, credentials:"include", body: JSON.stringify({ id }) });
+        await hydrate(); loadAdmin();
+      };
+    });
+  }
+  qs("#scopeSel").onchange = renderGalAdmin;
+
+  qs("#savePrice").onclick = async ()=>{
+    const body = {
+      pendopo: { base:+qs("#pBase").value, included: PRICING.pendopo.included, extra:+qs("#pExtra").value },
+      joglo: { base:+qs("#jBase").value, included: PRICING.joglo.included, extra:+qs("#jExtra").value },
+      weekend: +qs("#weekendPct").value,
+      longstay: { nights: +qs("#lsN").value, off: PRICING.longstay.off }
+    };
+    const r = await fetch("/api/pricing", { method:"PUT", headers:{ "Content-Type":"application/json" }, credentials:"include", body: JSON.stringify(body) });
+    if(r.ok){ await hydrate(); alert("Harga disimpan"); }
+  };
+
+  qs("#saveAmen").onclick = async ()=>{
+    const r = await fetch("/api/amenities", { method:"PUT", headers:{ "Content-Type":"application/json" }, credentials:"include", body: JSON.stringify(AMEN) });
+    if(r.ok){ await hydrate(); alert("Fasilitas disimpan"); }
+  };
+
+  qs("#addUrl").onclick = async ()=>{
+    const url = qs("#urlInput").value.trim();
+    if(!url) return;
+    const scope = qs("#scopeSel").value;
+    await fetch("/api/gallery-add-url", { method:"POST", headers:{ "Content-Type":"application/json" }, credentials:"include", body: JSON.stringify({ scope, url }) });
+    qs("#urlInput").value="";
+    await hydrate(); loadAdmin();
+  };
+
+  qs("#uploadBtn").onclick = async ()=>{
+    const scope = qs("#scopeSel").value;
+    const file = qs("#fileInput").files[0];
+    if(!file) return;
+    const fd = new FormData();
+    fd.append("scope", scope);
+    fd.append("file", file);
+    await fetch("/api/gallery-upload", { method:"POST", credentials:"include", body: fd });
+    qs("#fileInput").value=null;
+    await hydrate(); loadAdmin();
+  };
+
+  hydrate();
+  </script>
+</body>
+</html>
